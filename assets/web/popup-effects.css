@@ -1,0 +1,366 @@
+/* 2.1.0: continuous falling dollars, moving background and glints.
+   It is intentional that these layers keep animating even when the user has
+   requested reduced motion: the motion is a core, explicitly requested part
+   of the off-work reminder. */
+.popup--off .off-rain {
+  display: none;
+}
+
+.popup--off .off-photo {
+  transform-origin: 62% 45%;
+  animation: wdb21-photo-pan 15s ease-in-out infinite alternate !important;
+}
+
+@keyframes wdb21-photo-pan {
+  0% {
+    transform: scale(1.04) translate3d(0.5%, 0.5%, 0) rotate(-0.5deg);
+    filter: saturate(1.04) brightness(1.02);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-0.9%, -0.45%, 0) rotate(0.2deg);
+    filter: saturate(1.12) brightness(1.07);
+  }
+  100% {
+    transform: scale(1.055) translate3d(0.3%, -0.9%, 0) rotate(0.55deg);
+    filter: saturate(1.07) brightness(1.04);
+  }
+}
+
+.off-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.off-fx-sweep {
+  position: absolute;
+  top: -30%;
+  left: -35%;
+  width: 52%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 219, 126, 0.05) 30%,
+    rgba(255, 236, 166, 0.16) 50%,
+    rgba(255, 219, 126, 0.05) 70%,
+    transparent
+  );
+  transform: rotate(16deg) translate3d(-25vw, 0, 0);
+  animation: wdb21-gold-sweep 7.2s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes wdb21-gold-sweep {
+  0%,
+  18% {
+    transform: rotate(16deg) translate3d(-38vw, 0, 0);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.86;
+  }
+  62%,
+  100% {
+    transform: rotate(16deg) translate3d(156vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+.fx-bill {
+  position: absolute;
+  top: 0;
+  left: var(--x, 10%);
+  display: block;
+  width: 72px;
+  height: 36px;
+  margin-left: -36px;
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 50% 50%, #d0efbd 0 20%, transparent 21%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(140deg, #b8dfa7 0%, #6caf8e 45%, #3a8b6d 100%);
+  border: 1px solid rgba(234, 255, 208, 0.82);
+  box-shadow:
+    0 6px 14px -6px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px rgba(35, 97, 71, 0.38),
+    0 0 15px rgba(160, 234, 167, 0.2);
+  color: #164f3b;
+  font-family: Georgia, "Times New Roman", serif;
+  animation: wdb21-bill-fall var(--dur, 10s) linear infinite;
+  animation-delay: var(--d, 0s);
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.fx-bill--gold {
+  background:
+    radial-gradient(circle at 50% 50%, #fff0b4 0 20%, transparent 21%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.13) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(140deg, #ffe8a3 0%, #d9b65c 45%, #ad8535 100%);
+  border-color: rgba(255, 245, 191, 0.9);
+  color: #5a3d0b;
+  box-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px rgba(108, 67, 11, 0.4),
+    0 0 20px rgba(255, 215, 113, 0.33);
+}
+.fx-bill-border {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.45;
+}
+.fx-bill-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.86;
+}
+.fx-bill-num {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  opacity: 0.83;
+}
+@keyframes wdb21-bill-fall {
+  0% {
+    transform: translate3d(0, -24vh, 0) rotate(var(--rot, 0deg))
+      scale(var(--scale, 1));
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.86;
+  }
+  25% {
+    transform: translate3d(calc(var(--sway, 24px) * 1), 10vh, 0)
+      rotate(calc(var(--rot, 0deg) + 68deg)) scale(var(--scale, 1));
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(calc(var(--sway, 24px) * -0.65), 44vh, 0)
+      rotate(calc(var(--rot, 0deg) + 142deg)) scale(var(--scale, 1));
+    opacity: 0.84;
+  }
+  75% {
+    transform: translate3d(calc(var(--sway, 24px) * 0.8), 78vh, 0)
+      rotate(calc(var(--rot, 0deg) + 223deg)) scale(var(--scale, 1));
+    opacity: 0.72;
+  }
+  95% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(var(--drift, 3vw), 114vh, 0)
+      rotate(calc(var(--rot, 0deg) + 314deg)) scale(var(--scale, 1));
+    opacity: 0;
+  }
+}
+
+.fx-glint {
+  position: absolute;
+  color: #fff4c1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: calc(25px * var(--gs, 0.8));
+  line-height: 1;
+  text-shadow:
+    0 0 9px #ffe9a3,
+    0 0 25px #ffc85e,
+    0 0 42px rgba(255, 204, 94, 0.6);
+  opacity: 0;
+  animation: wdb21-glint var(--gt, 2.6s) ease-in-out infinite;
+  animation-delay: var(--gd, 0s);
+  will-change: transform, opacity;
+}
+@keyframes wdb21-glint {
+  0%,
+  100% {
+    transform: scale(0.18) rotate(0deg);
+    opacity: 0;
+  }
+  38% {
+    transform: scale(1.2) rotate(55deg);
+    opacity: 1;
+  }
+  54% {
+    transform: scale(0.82) rotate(100deg);
+    opacity: 0.72;
+  }
+  78% {
+    transform: scale(0.25) rotate(170deg);
+    opacity: 0;
+  }
+}
+
+/* 关机按钮、确认层和 30 秒倒计时层 */
+.off-btn--power {
+  gap: 0.42em;
+  border: 1px solid rgba(255, 192, 151, 0.38);
+  background: rgba(85, 24, 15, 0.66);
+  color: #ffd4bd;
+  box-shadow: inset 0 0.06em rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(9px);
+}
+.off-btn--power:hover:not(:disabled) {
+  background: rgba(119, 37, 23, 0.82);
+  border-color: rgba(255, 192, 151, 0.7);
+}
+.off-btn--power svg {
+  flex: 0 0 auto;
+}
+.off-btn--power.is-disabled,
+.off-btn--power:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.45);
+  opacity: 0.46;
+}
+.popup--off .off-actions {
+  flex-wrap: wrap;
+}
+.wdb-shutdown-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1.8em;
+  background: rgba(2, 8, 6, 0.64);
+  backdrop-filter: blur(0.38em);
+  pointer-events: auto;
+  cursor: default;
+}
+.wdb-shutdown-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(29em, 92%);
+  padding: 1.55em 1.8em 1.45em;
+  border: 1px solid rgba(255, 205, 131, 0.5);
+  border-radius: 1.35em;
+  background:
+    radial-gradient(circle at 50% 0, rgba(255, 200, 98, 0.16), transparent 44%),
+    linear-gradient(150deg, #1e1811, #111a15 72%);
+  box-shadow:
+    0 1.8em 4em -1.2em #000,
+    inset 0 0.08em rgba(255, 255, 255, 0.12);
+  color: #fff3d8;
+  text-align: center;
+  cursor: default;
+}
+.wdb-shutdown-badge {
+  padding: 0.34em 0.78em;
+  border: 1px solid rgba(255, 192, 126, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 183, 102, 0.1);
+  color: #ffcf98;
+  font-size: 0.74em;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.wdb-shutdown-title {
+  margin: 0.44em 0 0.18em;
+  color: #ffe4ad;
+  font-size: 1.75em;
+  font-weight: 850;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+.wdb-shutdown-warning {
+  max-width: 25em;
+  margin: 0.35em 0 0;
+  color: #f8e8d3;
+  font-size: 0.86em;
+  line-height: 1.56;
+}
+.wdb-shutdown-hint {
+  margin: 0.45em 0 0;
+  color: #b9c2b8;
+  font-size: 0.74em;
+  line-height: 1.5;
+}
+.wdb-shutdown-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.7em;
+  margin-top: 1.12em;
+}
+.wdb-shutdown-actions .off-btn,
+.wdb-shutdown-cancel {
+  padding: 0.8em 1.5em;
+  font-size: 0.88em;
+}
+.wdb-shutdown-confirm {
+  border: 1px solid #ffd5b4;
+  background: linear-gradient(135deg, #ffd39d, #f17a57 58%, #c24732);
+  color: #31110b;
+  font-weight: 850;
+  box-shadow:
+    0 0.8em 1.6em -0.7em rgba(242, 109, 83, 0.7),
+    inset 0 0.08em rgba(255, 255, 255, 0.6);
+}
+.wdb-shutdown-confirm:hover {
+  filter: brightness(1.07);
+}
+.wdb-shutdown-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.16em;
+  margin: 0.13em 0 0.04em;
+  color: #ffe39d;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  line-height: 1;
+}
+.wdb-shutdown-num {
+  min-width: 2.1em;
+  font-size: 4.2em;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.28em rgba(255, 202, 99, 0.48);
+}
+.wdb-shutdown-clock > span {
+  font-size: 1.08em;
+  font-weight: 750;
+}
+.wdb-shutdown-card--countdown {
+  border-color: rgba(255, 152, 119, 0.62);
+}
+.wdb-shutdown-card--countdown .wdb-shutdown-badge {
+  border-color: rgba(255, 145, 113, 0.34);
+  background: rgba(255, 93, 62, 0.14);
+  color: #ffb59f;
+}
+.wdb-shutdown-card--countdown .wdb-shutdown-cancel {
+  margin-top: 0.92em;
+}
+.wdb-shutdown-cancel:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
