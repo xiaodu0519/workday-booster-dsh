@@ -1,0 +1,47 @@
+{
+  "name": "@local/workday-booster-dsh",
+  "version": "2.2.2",
+  "private": true,
+  "type": "module",
+  "description": "Bring the Workday Booster 2.2.2 dashboard and game into DeepSeek Harness.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaodu0519/workday-booster-dsh.git"
+  },
+  "homepage": "https://github.com/xiaodu0519/workday-booster-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/xiaodu0519/workday-booster-dsh/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "bridge.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "assets"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
