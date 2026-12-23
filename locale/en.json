@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workday Booster 2.2.2",
+    "description": "Opens the Workday Booster 2.2.2 dashboard in a left-sidebar panel: real-time salary, lunch and off-work countdowns, an in-panel float preview, and the Boss versus mini game. The main window is 360×620, opens in the panel's top-right, can be moved by holding the top drag handle, stays inside the panel, and the ↻ button resets it to the top-right; the 250×73 float preview also stays inside the panel. First open begins in settings so each user can set their own salary and schedule. Preferences and game time are stored in the local browser storage for this DSH web origin. Lunch and off-work reminders now animate across the top of the main window instead of opening a separate popup. The desktop tray, cross-app floating window, system shutdown, and system-level notifications are not recreated; leaving the plugin page stops timed reminders."
+  }
+}
