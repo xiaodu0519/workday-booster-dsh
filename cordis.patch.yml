@@ -1,0 +1,3 @@
+- insert:
+    - id: workday-booster-dsh
+      name: '@local/workday-booster-dsh'
