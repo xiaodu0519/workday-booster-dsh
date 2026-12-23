@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>暴打老板 · 摸鱼小游戏</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <main id="game-shell" class="game-shell" data-screen="menu">
+    <canvas id="stage" width="960" height="540" role="img" aria-label="暴打老板街机对战画面"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="game-topbar">
+      <div class="game-brand" aria-label="暴打老板 摸鱼小游戏">
+        <span class="brand-flame" aria-hidden="true">$</span>
+        <span class="brand-copy"><b>暴打老板</b><small>摸鱼小游戏 · ARCADE 22</small></span>
+      </div>
+      <div id="moye-box" class="moye-box" role="timer" aria-live="off" aria-label="摸鱼时长 00:00:00">
+        <span class="moye-dot" aria-hidden="true"></span>
+        <span class="moye-copy"><small>摸鱼时长</small><b id="moye-value">00:00:00</b></span>
+      </div>
+    </header>
+
+    <section id="screen-menu" class="screen screen-menu" aria-label="选择游戏模式">
+      <div class="menu-content">
+        <div class="menu-heading">
+          <span class="menu-kicker">上班打气器 · 解压街机</span>
+          <h1>暴打老板</h1>
+          <p>今日份的班，先在这里发泄完。</p>
+        </div>
+        <div class="mode-cards">
+          <article class="mode-card mode-card--beat">
+            <span class="mode-badge">模式一 · 鼠标点击</span>
+            <h2>原地暴打Boss</h2>
+            <p>Boss攥着钱袋正面挨打，左一拳右一拳，看他从嚣张奸笑到鼻青脸肿、泪流满面。</p>
+            <div class="mode-keys"><span><kbd>鼠标左键</kbd> 左右手自动交替出拳</span></div>
+            <button id="btn-beat" class="arcade-btn arcade-btn--red" type="button"><span>开打</span><i aria-hidden="true">▶</i></button>
+          </article>
+          <article class="mode-card mode-card--versus">
+            <span class="mode-badge mode-badge--teal">模式二 · 键盘对战</span>
+            <h2>与Boss对打</h2>
+            <p>都市牛马拎着公文包，对上挥舞钱袋的Boss。两人侧脸对视，有输有赢，分出胜负为止。</p>
+            <div class="mode-keys mode-keys--grid">
+              <span><kbd>A</kbd><kbd>D</kbd> 移动</span>
+              <span><kbd>W</kbd> 跳跃</span>
+              <span><kbd>S</kbd> 防御</span>
+              <span><kbd>J</kbd> 快拍</span>
+              <span><kbd>K</kbd> 重砸</span>
+            </div>
+            <button id="btn-versus" class="arcade-btn arcade-btn--gold" type="button"><span>开打</span><i aria-hidden="true">▶</i></button>
+          </article>
+        </div>
+        <p class="menu-foot"><kbd>Esc</kbd> 返回模式选择 <b>·</b> 带薪摸鱼，实时进账照常增长 <b>·</b> 打开即计时，关闭才停表 <b>·</b> 一局对打最多 3 分钟</p>
+      </div>
+    </section>
+
+    <section id="hud-versus" class="hud-versus hidden" aria-label="对战状态">
+      <div class="fighter-hud fighter-hud--player">
+        <div class="hud-name"><b>都市牛马</b><span>你</span></div>
+        <div class="hp-track"><div id="hp-player-fill" class="hp-fill hp-fill--player" style="width:100%"></div></div>
+      </div>
+      <div class="round-clock" aria-label="本局剩余时间">
+        <small>本局剩余</small>
+        <b id="round-clock">02:50</b>
+      </div>
+      <div class="fighter-hud fighter-hud--boss">
+        <div class="hud-name"><span>电脑</span><b>Boss</b></div>
+        <div class="hp-track"><div id="hp-boss-fill" class="hp-fill hp-fill--boss" style="width:100%"></div></div>
+      </div>
+    </section>
+
+    <section id="boss-headbar" class="boss-headbar hidden" aria-label="Boss血量">
+      <div class="boss-head-copy"><b>Boss</b><span id="boss-head-hp">HP 100%</span></div>
+      <div class="boss-hp-track"><div id="boss-head-fill" class="boss-hp-fill" style="width:100%"></div></div>
+    </section>
+
+    <div id="ko-banner" class="ko-banner hidden" aria-live="assertive">KO</div>
+    <div id="fight-banner" class="fight-banner hidden" aria-live="polite"></div>
+
+    <div id="pause-overlay" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="pause-card">
+        <span class="modal-kicker">GAME PAUSED</span>
+        <h2 id="pause-title">已暂停</h2>
+        <p>游戏窗口没有焦点，战斗暂时停手。<br><strong>摸鱼时长仍在累计，带薪工资照常进账</strong>。</p>
+        <button id="resume-btn" class="arcade-btn arcade-btn--gold" type="button"><span>点击继续</span></button>
+        <small>或按 <kbd>空格</kbd> / <kbd>Enter</kbd> 继续</small>
+      </div>
+    </div>
+
+    <div id="result-overlay" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="result-card">
+        <span id="result-kicker" class="modal-kicker">ROUND OVER</span>
+        <h2 id="result-title">大仇得报！</h2>
+        <p id="result-desc"></p>
+        <div class="result-stats">
+          <div><small>本局用时</small><b id="result-time">00:00</b></div>
+          <div><small>今日摸鱼时长</small><b id="result-total">00:00:00</b></div>
+        </div>
+        <div class="result-actions">
+          <button id="result-again" class="arcade-btn arcade-btn--gold" type="button"><span>再来一局</span></button>
+          <button id="result-menu" class="arcade-btn arcade-btn--ghost" type="button"><span>返回模式选择</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
